@@ -27,6 +27,39 @@ const undoBtn = document.getElementById('undoBtn');
 function showLanding(){ landing.classList.remove('hidden'); editor.classList.add('hidden'); if(backBtn) backBtn.classList.add('hidden'); }
 function showEditor(){ landing.classList.add('hidden'); editor.classList.remove('hidden'); if(backBtn) backBtn.classList.remove('hidden'); }
 
+// Sync top and bottom scrollbars
+function initScrollSync(){
+  const mainScroll = document.getElementById('mainScroll');
+  const topScroll = document.getElementById('topScroll');
+  const centerWrapper = document.querySelector('.table-center-wrapper');
+  
+  if(mainScroll && topScroll && centerWrapper){
+    // Update top scroll spacer width to match center wrapper
+    function syncScrollWidth(){
+      const spacer = topScroll.querySelector('.spacer');
+      if(spacer){
+        spacer.style.width = centerWrapper.offsetWidth + 'px';
+      }
+    }
+    
+    // Sync on page load and when table changes
+    syncScrollWidth();
+    
+    // Watch for DOM changes to the chart
+    const chart = document.getElementById('chart');
+    const observer = new MutationObserver(syncScrollWidth);
+    observer.observe(chart, { childList: true, subtree: true });
+    
+    mainScroll.addEventListener('scroll', ()=>{
+      topScroll.scrollLeft = mainScroll.scrollLeft;
+    });
+    topScroll.addEventListener('scroll', ()=>{
+      mainScroll.scrollLeft = topScroll.scrollLeft;
+    });
+  }
+}
+initScrollSync();
+
 // Landing 'Create New Chart' -- no warning (fresh start)
 if(newChartBtn2) newChartBtn2.addEventListener('click', ()=>{
   Chart.clearChart();
