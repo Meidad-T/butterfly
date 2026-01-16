@@ -79,7 +79,7 @@ body.theme-colorful .table-wrap-top-scroll{scrollbar-color:#ff3bcb transparent}
 #chart th{background:#fafafa;color:var(--muted);font-weight:600}
 
 /* Freeze first column (student names) */
-#chart tr > td:first-child,#chart tr > th:first-child{position:sticky;left:0;z-index:10;background:#fff}
+#chart tr > td:first-child,#chart tr > th:first-child{position:sticky;left:0;z-index:100;background:#fff;border-right:2px solid var(--border)}
 #chart th:first-child{background:#fafafa}
 
 /* per-row star count cell (trailing column) */
